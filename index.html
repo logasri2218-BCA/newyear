@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year Wish for Ganesh</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 380px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 22px;
+        padding: 30px 25px;
+        text-align: center;
+        color: #fff;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.25);
+        animation: fadeIn 2s ease;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .name {
+        font-size: 26px;
+        font-weight: bold;
+        color: #00ffd5;
+        margin: 10px 0;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.7;
+        margin: 12px 0;
+    }
+
+    .tamil {
+        font-size: 15px;
+        opacity: 0.9;
+    }
+
+    .from {
+        margin-top: 20px;
+        font-size: 16px;
+        color: #ffd369;
+    }
+
+    canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card">
+    <h1>🎆 Happy New Year 2026 🎆</h1>
+
+    <p>To someone truly special</p>
+
+    <div class="name">Ganesh 💫</div>
+
+    <p>
+        May this year bring you peace,  
+        strength for your dreams,  
+        and happiness that stays forever.
+    </p>
+
+    <p class="tamil">
+        இந்த புதிய வருடம்  
+        உன் வாழ்க்கையில்  
+        சந்தோஷம், நிம்மதி  
+        மற்றும் வெற்றியை கொண்டு வரட்டும் 🌸
+    </p>
+
+    <p>
+        No matter what changes,  
+        some people always stay important 💙
+    </p>
+
+    <div class="from">
+        — With care,<br>
+        <strong>Logasri 💖</strong>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+
+    function createFirework() {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height / 2;
+
+        for (let i = 0; i < 30; i++) {
+            particles.push({
+                x,
+                y,
+                angle: Math.random() * Math.PI * 2,
+                speed: Math.random() * 4 + 2,
+                alpha: 1
+            });
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach((p, index) => {
+            p.x += Math.cos(p.angle) * p.speed;
+            p.y += Math.sin(p.angle) * p.speed;
+            p.alpha -= 0.02;
+
+            ctx.fillStyle = `rgba(255, 215, 0, ${p.alpha})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (p.alpha <= 0) particles.splice(index, 1);
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    setInterval(createFirework, 800);
+    animate();
+
+    window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
